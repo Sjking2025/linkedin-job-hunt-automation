@@ -179,7 +179,18 @@ uv run --no-sync pytest -v
 
 ---
 
-## Attribution & License
+## License
 
-- Built on [eliasbiondo/linkedin-mcp-server](https://github.com/eliasbiondo/linkedin-mcp-server) under the [MIT License](LICENSE).
-- **Disclaimer:** Intended for personal productivity and educational use. Respect LinkedIn's Terms of Service and verify every application before submitting.
+This project is licensed under the MIT License. See the [LICENSE](https://github.com/eliasbiondo/linkedin-mcp-server/blob/main/LICENSE) file for details.
+
+---
+
+## Contributing
+
+Contributions are welcome. Please read the [contributing guide](https://github.com/eliasbiondo/linkedin-mcp-server/blob/main/CONTRIBUTING.md) for details on the development workflow and submission process.
+
+---
+
+## Disclaimer
+
+This tool is intended for personal and educational use. Scraping LinkedIn may violate their Terms of Service. Use responsibly and at your own risk. The authors are not responsible for any misuse or consequences arising from the use of this software.
