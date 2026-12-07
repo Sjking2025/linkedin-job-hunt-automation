@@ -181,13 +181,13 @@ uv run --no-sync pytest -v
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/eliasbiondo/linkedin-mcp-server/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## Contributing
 
-Contributions are welcome. Please read the [contributing guide](https://github.com/eliasbiondo/linkedin-mcp-server/blob/main/CONTRIBUTING.md) for details on the development workflow and submission process.
+Contributions are welcome. Please read the [contributing guide](CONTRIBUTING.md) for details on the development workflow and submission process.
 
 ---
 
