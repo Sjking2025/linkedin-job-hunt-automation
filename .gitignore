@@ -91,3 +91,17 @@ Thumbs.db
 
 # Development scratch directory
 _/
+
+# Playwright MCP runtime logs/snapshots
+.playwright-mcp/
+
+# Personal job hunt data, resume PDFs, digests, drafts, and send logs
+job_hunt/candidate_profile.md
+job_hunt/candidate_profile_updated.md
+job_hunt/preferences.json
+job_hunt/tracker.md
+job_hunt/sent_log.json
+job_hunt/digests/
+job_hunt/tailored/
+job_hunt/resumes/*.pdf
+job_hunt/resumes/*.docx

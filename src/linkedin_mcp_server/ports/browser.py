@@ -34,6 +34,17 @@ class BrowserPort(ABC):
         ...
 
     @abstractmethod
+    async def extract_feed_html(
+        self,
+        url: str,
+        *,
+        scroll_steps: int = 4,
+        expand_posts: bool = True,
+    ) -> PageContent:
+        """Navigate to a feed or content-search URL, scroll, expand posts, and extract HTML."""
+        ...
+
+    @abstractmethod
     async def extract_job_ids(self) -> list[str]:
         """Extract job IDs from the currently loaded page."""
         ...

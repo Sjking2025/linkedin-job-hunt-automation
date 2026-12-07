@@ -214,6 +214,36 @@ class PatchrightBrowserAdapter(BrowserPort):
 
         return PageContent(url=page.url, html=html or "")
 
+    async def extract_feed_html(
+        self,
+        url: str,
+        *,
+        scroll_steps: int = 4,
+        expand_posts: bool = True,
+    ) -> PageContent:
+        """Navigate to feed/search, scroll N steps, expand posts, and extract HTML."""
+        page = await self._ensure_browser()
+        await self.navigate(url)
+
+        await self._detect_rate_limit(page)
+        await self._handle_modal_close(page)
+        await self._wait_for_main(page)
+
+        steps = max(1, min(scroll_steps, 12))
+        await self._scroll_feed_steps(page, steps)
+
+        if expand_posts:
+            await self._expand_see_more_buttons(page)
+
+        html = await page.evaluate("""
+            () => {
+                const main = document.querySelector('main');
+                return main ? main.innerHTML : document.body.innerHTML;
+            }
+        """)
+
+        return PageContent(url=page.url, html=html or "")
+
     async def extract_job_ids(self) -> list[str]:
         """Extract job IDs from the currently loaded job search page."""
         page = await self._ensure_browser()
@@ -412,3 +442,63 @@ class PatchrightBrowserAdapter(BrowserPort):
             """)
         except Exception as e:
             logger.debug("Job sidebar scroll error (non-fatal): %s", e)
+
+    async def _scroll_feed_steps(self, page: Page, steps: int) -> None:
+        """Scroll down the feed a bounded number of steps to load posts."""
+        try:
+            await page.evaluate(
+                """
+                async (steps) => {
+                    const delay = ms => new Promise(r => setTimeout(r, ms));
+                    for (let i = 0; i < steps; i++) {
+                        const prev = document.body.scrollHeight;
+                        window.scrollTo(0, prev);
+                        await delay(900);
+                        if (document.body.scrollHeight === prev && i > 0) break;
+                    }
+                }
+                """,
+                steps,
+            )
+        except Exception as e:
+            logger.debug("Feed scroll error (non-fatal): %s", e)
+
+    async def _expand_see_more_buttons(self, page: Page, max_clicks: int = 40) -> None:
+        """Expand truncated post bodies ('...see more') before HTML extraction."""
+        try:
+            await page.evaluate(
+                """
+                async (maxClicks) => {
+                    const delay = ms => new Promise(r => setTimeout(r, ms));
+                    const candidates = Array.from(document.querySelectorAll(
+                        '[data-testid="expandable-text-button"], '
+                        + 'button.feed-shared-inline-show-more-text__see-more-less-toggle, '
+                        + 'button[aria-label*="see more" i], '
+                        + 'button'
+                    ));
+                    let clicked = 0;
+                    for (const btn of candidates) {
+                        if (clicked >= maxClicks) break;
+                        const testId = btn.getAttribute('data-testid');
+                        const isTestId = testId === 'expandable-text-button';
+                        const label = (btn.innerText || btn.getAttribute('aria-label') || '')
+                            .trim()
+                            .toLowerCase();
+                        const isExpand = isTestId
+                            || label === 'see more'
+                            || label === '...more'
+                            || label === '…more'
+                            || label.endsWith('see more');
+                        if (!isExpand || btn.offsetParent === null) continue;
+                        try {
+                            btn.click();
+                            clicked++;
+                            await delay(80);
+                        } catch (_) {}
+                    }
+                }
+                """,
+                max_clicks,
+            )
+        except Exception as e:
+            logger.debug("Expand 'see more' error (non-fatal): %s", e)

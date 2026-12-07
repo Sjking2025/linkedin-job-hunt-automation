@@ -1,0 +1,62 @@
+{
+  "profile": {
+    "name": "Your Full Name",
+    "education": {
+      "degree": "B.E. / B.Tech. Computer Science and Engineering",
+      "graduation_year": 2026,
+      "cgpa": "8.0/10",
+      "experience_level": "fresher",
+      "years_of_experience": 0
+    },
+    "professional_identity": "Full Stack Software Engineer",
+    "career_stage": "Entry-level"
+  },
+  "job_preferences": {
+    "locations": {
+      "country": "India",
+      "preferred_cities": [],
+      "acceptable_work_modes": ["remote", "hybrid", "on_site"]
+    },
+    "job_types": ["full_time", "internship"],
+    "experience_levels": ["fresher", "entry_level", "0-1_years"]
+  },
+  "roles": {
+    "primary": [
+      "React Developer",
+      "Full Stack Developer",
+      "Full Stack Software Engineer",
+      "Frontend Developer",
+      "MERN Stack Developer",
+      "Junior Software Engineer",
+      "Software Developer Intern"
+    ],
+    "secondary": [
+      "AI-Assisted Developer",
+      "AI Engineer",
+      "Software Trainer"
+    ],
+    "alternative": [
+      "Network Engineer Intern",
+      "IT Admin",
+      "Technical Support Engineer"
+    ],
+    "less_preferred": [
+      "Software Tester",
+      "QA Tester",
+      "Manual Tester"
+    ]
+  },
+  "technical_skills": {
+    "frontend": ["React.js", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind CSS"],
+    "backend": ["Node.js", "Express.js", "Java", "Spring Boot", "FastAPI"],
+    "databases": ["MongoDB", "PostgreSQL"],
+    "ai_and_agentic_development": ["LangGraph", "CrewAI"],
+    "testing": ["Playwright", "Playwright MCP"]
+  },
+  "search_queries": [
+    "React hiring email India",
+    "MERN hiring resume India",
+    "Java Spring Boot fresher hiring",
+    "Full Stack fresher hiring email India"
+  ]
+}

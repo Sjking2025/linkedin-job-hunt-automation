@@ -23,6 +23,7 @@ from linkedin_mcp_server.domain.models.person import (
     PersonPostsSection,
     RecommendationsSection,
 )
+from linkedin_mcp_server.domain.models.post import HiringPostsSection
 from linkedin_mcp_server.domain.models.search import (
     JobSearchResults,
     PeopleSearchResults,
@@ -45,6 +46,7 @@ from linkedin_mcp_server.domain.parsers.person import (
     parse_person_posts,
     parse_recommendations,
 )
+from linkedin_mcp_server.domain.parsers.post import parse_feed_posts
 from linkedin_mcp_server.domain.parsers.search import (
     parse_search_results_jobs,
     parse_search_results_people,
@@ -89,6 +91,7 @@ type ParsedSection = (
     | JobPostingDetail
     | PeopleSearchResults
     | JobSearchResults
+    | HiringPostsSection
     | GenericSection
 )
 
@@ -115,6 +118,8 @@ _COMPANY_PARSERS: dict[str, Any] = {
 _SEARCH_PARSERS: dict[str, Any] = {
     "search_people": parse_search_results_people,
     "search_jobs": parse_search_results_jobs,
+    "search_posts": parse_feed_posts,
+    "feed_posts": parse_feed_posts,
 }
 
 
@@ -133,12 +138,13 @@ def parse_section(
     Args:
         section_name: Section key (e.g. "main_profile", "experience")
         html: HTML content extracted from the page
-        entity_type: One of "person", "company", "search_people", "search_jobs", "job"
+        entity_type: One of "person", "company", "search_people", "search_jobs",
+            "search_posts", "feed_posts", "job"
         include_raw: If True, attach source HTML to the model (debug mode)
     """
     parser = None
 
-    if entity_type in ("search_people", "search_jobs"):
+    if entity_type in ("search_people", "search_jobs", "search_posts", "feed_posts"):
         parser = _SEARCH_PARSERS.get(entity_type)
     elif entity_type == "job":
         parser = parse_job_posting

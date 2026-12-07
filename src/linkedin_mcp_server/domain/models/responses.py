@@ -24,6 +24,19 @@ class JobSearchResponse:
 
 
 @dataclass
+class HiringPostsResponse:
+    """Hiring post search / feed response with Markdown digest and extracted leads."""
+
+    url: str
+    query: str | None = None
+    total_scanned: int = 0
+    matched_count: int = 0
+    email_apply_count: int = 0
+    posts: list[dict[str, Any]] = field(default_factory=list)
+    markdown_digest: str = ""
+
+
+@dataclass
 class SessionStatus:
     """Represents the status of a browser session."""
 

@@ -17,7 +17,12 @@ from linkedin_mcp_server.domain.models.person import (
     GenericSection,
     PersonMainProfile,
 )
+from linkedin_mcp_server.domain.models.post import (
+    HiringPostEntry,
+    HiringPostsSection,
+)
 from linkedin_mcp_server.domain.models.responses import (
+    HiringPostsResponse,
     JobSearchResponse,
     ScrapeResponse,
     SessionStatus,
@@ -41,6 +46,9 @@ __all__ = [
     "ExperienceEntry",
     "ExperienceSection",
     "GenericSection",
+    "HiringPostEntry",
+    "HiringPostsResponse",
+    "HiringPostsSection",
     "JobPostingDetail",
     "JobSearchResponse",
     "JobSearchResultEntry",

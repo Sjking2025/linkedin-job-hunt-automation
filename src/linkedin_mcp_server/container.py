@@ -6,10 +6,12 @@ and use cases are assembled. Only this file imports concrete adapter classes.
 
 from linkedin_mcp_server.adapters.driven.patchright_browser import PatchrightBrowserAdapter
 from linkedin_mcp_server.adapters.driven.profile_auth import ProfileAuthAdapter
+from linkedin_mcp_server.application.get_feed_posts import GetFeedPostsUseCase
 from linkedin_mcp_server.application.manage_session import ManageSessionUseCase
 from linkedin_mcp_server.application.scrape_company import ScrapeCompanyUseCase
 from linkedin_mcp_server.application.scrape_job import ScrapeJobUseCase
 from linkedin_mcp_server.application.scrape_person import ScrapePersonUseCase
+from linkedin_mcp_server.application.search_hiring_posts import SearchHiringPostsUseCase
 from linkedin_mcp_server.application.search_jobs import SearchJobsUseCase
 from linkedin_mcp_server.application.search_people import SearchPeopleUseCase
 from linkedin_mcp_server.domain.value_objects import AppConfig
@@ -37,6 +39,10 @@ class Container:
         self._scrape_job = ScrapeJobUseCase(self._browser, self._auth, debug=debug)
         self._search_people = SearchPeopleUseCase(self._browser, self._auth, debug=debug)
         self._search_jobs = SearchJobsUseCase(self._browser, self._auth, debug=debug)
+        self._search_hiring_posts = SearchHiringPostsUseCase(
+            self._browser, self._auth, debug=debug
+        )
+        self._get_feed_posts = GetFeedPostsUseCase(self._browser, self._auth, debug=debug)
         self._manage_session = ManageSessionUseCase(self._browser, self._auth)
 
     @property
@@ -70,6 +76,14 @@ class Container:
     @property
     def search_jobs(self) -> SearchJobsUseCase:
         return self._search_jobs
+
+    @property
+    def search_hiring_posts(self) -> SearchHiringPostsUseCase:
+        return self._search_hiring_posts
+
+    @property
+    def get_feed_posts(self) -> GetFeedPostsUseCase:
+        return self._get_feed_posts
 
     @property
     def manage_session(self) -> ManageSessionUseCase:

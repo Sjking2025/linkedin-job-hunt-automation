@@ -1,0 +1,38 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=__TIMEZONE__ 0 9 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Read __REPO_DIR__/.agents/skills/job-hunt-apply/SKILL.md, __REPO_DIR__/.agents/rules/job-hunt-guardrails.md, and __REPO_DIR__/job_hunt/candidate_profile.md. Using Playwright MCP (or linkedin MCP if authenticated; if Playwright lands on LinkedIn login, stop cleanly and notify the user to log in), scan past-24h LinkedIn hiring posts across flat fresher queries ('React hiring email India', 'MERN hiring resume India', 'Java Spring Boot fresher hiring', 'Full Stack fresher hiring email India') and home feed posts, clicking '[data-testid=\"expandable-text-button\"]' and unwrapping safety/go links. Write raw posts JSON into __REPO_DIR__/job_hunt/digests/_raw.json, then run 'uv --directory __REPO_DIR__ run --no-sync python -m job_hunt_tools digest --input __REPO_DIR__/job_hunt/digests/_raw.json --cleanup-input'. Run 'uv --directory __REPO_DIR__ run --no-sync python -m job_hunt_tools stage-apply'. For clean high-fit Email-to-Apply gems, write tailored drafts JSON into __REPO_DIR__/job_hunt/tailored/<YYYY-MM-DD>_batch/drafts.json and build .eml drafts with the candidate's resume PDF attached using 'uv --directory __REPO_DIR__ run --no-sync python -m job_hunt_tools email --dir __REPO_DIR__/job_hunt/tailored/<YYYY-MM-DD>_batch/eml draft --json __REPO_DIR__/job_hunt/tailored/<YYYY-MM-DD>_batch/drafts.json --cleanup-json' and verify via 'uv --directory __REPO_DIR__ run --no-sync python -m job_hunt_tools email --dir __REPO_DIR__/job_hunt/tailored/<YYYY-MM-DD>_batch/eml list'. NEVER auto-send emails or auto-submit applications. Update __REPO_DIR__/job_hunt/tracker.md and summarize today's top gems and exact 'email send' command for approval."
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Job Hunt Digest",
+  "description": "Every day at 9:00 AM (__TIMEZONE__), scans past-24h LinkedIn hiring posts and feed, scores against the candidate's resume PDF, writes a Markdown digest, and stages .eml drafts with resume attached for approval.",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file:///__REPO_URI__"
+    ],
+    "access_grants": [
+      "read_file(__REPO_URI__/.agents/skills/job-hunt-apply)",
+      "read_file(__REPO_URI__/.agents/skills/sanjay_linkedin_writer)",
+      "read_file(__REPO_URI__/.agents/rules)",
+      "read_file(__REPO_URI__/job_hunt)",
+      "write_file(__REPO_URI__/job_hunt)",
+      "mcp(playwright/browser_navigate)",
+      "mcp(playwright/browser_evaluate)",
+      "mcp(playwright/browser_snapshot)",
+      "mcp(playwright/browser_wait_for)",
+      "mcp(playwright/browser_click)",
+      "mcp(playwright/browser_tabs)",
+      "mcp(linkedin/search_hiring_posts)",
+      "mcp(linkedin/get_feed_posts)",
+      "mcp(linkedin/search_jobs)",
+      "mcp(linkedin/get_job_details)",
+      "mcp(linkedin/close_browser)",
+      "command(uv --directory __REPO_DIR__ run --no-sync python -m job_hunt_tools)",
+      "command(uv run --no-sync python -m job_hunt_tools)"
+    ]
+  }
+}
